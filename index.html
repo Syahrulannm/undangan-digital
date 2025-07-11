@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Undangan Pernikahan - Syahrul & Aisyah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Link Lightbox -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" rel="stylesheet" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS & Config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: `class`,
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Poppins", "sans-serif"],
+              display: ["Playfair Display", "serif"],
+            },
+            colors: {
+              rose: {
+                50: "#fff1f2",
+                100: "#ffe4e6",
+                500: "#f43f5e",
+                600: "#e11d48",
+                700: "#be123c",
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      /* Efek bunga jatuh */
+      @keyframes jatuh {
+        0% {
+          transform: translateY(-10vh) rotate(0deg);
+        }
+        100% {
+          transform: translateY(110vh) rotate(360deg);
+        }
+      }
+
+      .animate-fall {
+        position: absolute;
+        top: 0;
+        animation: jatuh 10s linear infinite;
+        z-index: 0;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body class="bg-[#f8fafc] dark:bg-gray-900 text-slate-800 font-sans z-0 transition duration-300">
+    <!-- Musik dan tombol kontrol -->
+    <audio id="bgMusic" loop>
+      <source src="music/wedding.mp3" type="audio/mp3" />
+    </audio>
+    <button onclick="toggleMusic()" class="fixed bottom-4 left-4 bg-[#a16207] text-white px-4 py-2 rounded-full shadow-md hover:opacity-90 z-50">🎵 Play/Pause Musik</button>
+    <button onclick="toggleDark()" class="z-50 fixed top-6 right-6 bg-gray-200 text-gray-800 dark:bg-gray-800 dark:text-white px-4 py-2 rounded shadow transition">Ganti Mode</button>
+
+    <!-- Hero Section -->
+    <!-- <section class="text-center py-20 px-6 bg-[#fffaf0] border border-[#e2e8f0]" data-aos="fade-up">
+      <h1 class="text-4xl md:text-5xl font-display font-bold text-[#d4af37] dark:text-yellow-600 mb-6 text-center">Syahrul & Aisyah</h1>
+      <p class="text-base md:text-lg text-[#1e293b] dark:text-slate-300 leading-relaxed max-w-xl mx-auto mb-6">Minggu, 10 Agustus 2025</p>
+      <p class="text-base md:text-lg text-[#1e293b] dark:text-slate-300 leading-relaxed max-w-xl mx-auto">Dengan penuh cinta, kami mengundang Anda untuk merayakan hari istimewa kami.</p>
+    </section> -->
+
+    <!-- Hero Section -->
+    <section class="min-h-[70vh] flex flex-col items-center justify-center text-center px-6 bg-gradient-to-br from-white via-slate-100 to-slate-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 transition">
+      <h1 class="text-4xl md:text-5xl font-display text-[#d4af37] font-bold mb-2">Setya & Arum</h1>
+      <p class="text-slate-600 mb-2 text-lg dark:text-gray-100">Minggu, 10 Agustus 2025</p>
+      <p class="text-slate-700 max-w-xl dark:text-gray-100">Dengan penuh cinta, kami mengundang Anda untuk merayakan hari istimewa kami.</p>
+    </section>
+
+    <!-- Countdown -->
+    <!-- <section class="bg-slate-50 border-t-2 border-[#d4af37] py-10 text-center" data-aos="zoom-in">
+      <h2 class="text-xl font-bold text-slate-700 mb-2 md:text-3xl font-display text-center">Menuju Hari Bahagia</h2>
+      <div id="countdown" class="text-2xl font-semibold text-slate-800">Loading...</div>
+    </section> -->
+
+    <!-- Countdown Section -->
+    <section class="bg-slate-50 border-t-2 border-[#d4af37] dark:bg-gray-900 py-20 px-6 text-center">
+      <h2 class="text-xl md:text-2xl font-bold text-slate-800 dark:text-[#d4af37] mb-2">Menuju Hari Bahagia</h2>
+      <p class="text-2xl font-semibold text-slate-700 dark:text-gray-100 tracking-wider">29h 19j 38m 17d</p>
+    </section>
+
+    <!-- Jadwal & Lokasi -->
+    <section class="py-20 px-6 bg-slate-50 dark:bg-gray-900 border-t-2 border-[#d4af37]" data-aos="fade-up">
+      <div class="max-w-xl mx-auto text-center">
+        <h2 class="text-2xl md:text-3xl font-display font-bold text-[#d4af37] mb-6 text-center">Akad & Resepsi</h2>
+        <p class="text-base md:text-md text-slate-800 dark:text-slate-300 leading-relaxed max-w-xl mx-auto mb-6">Akad: 10.00 WIB - Masjid Agung Al-Hikmah</p>
+        <p class="text-base md:text-lg text-slate-800 dark:text-slate-300 leading-relaxed max-w-xl mx-auto">Resepsi: 13.00 WIB - Gedung Serbaguna Al-Hikmah</p>
+        <div class="mt-6">
+          <a href="https://maps.google.com" target="_blank" class="inline-block border border-[#d4af37] text-[#d4af37] px-6 py-3 rounded-lg hover:bg-slate-50 transition text-sm sm:text-base">📍 Lihat Lokasi</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeri Foto (Lightbox) -->
+    <section class="py-20 px-6 bg-white dark:bg-gray-900 border-t-2 border-[#d4af37]" data-aos="fade-up">
+      <div class="max-w-5xl mx-auto">
+        <h2 class="text-2xl md:text-3xl font-display font-bold text-[#d4af37] mb-6 text-center">Galeri Cinta</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <a href="img/galeri1.jpg" data-lightbox="galeri" data-title="Momen Bahagia 1">
+            <img src="img/galeri1.jpg" class="rounded-lg shadow object-cover w-full h-40 hover:scale-105" />
+          </a>
+          <a href="img/galeri2.jpg" data-lightbox="galeri" data-title="Momen Bahagia 2">
+            <img src="img/galeri2.jpg" class="rounded-lg shadow object-cover w-full h-40 hover:scale-105" />
+          </a>
+          <a href="img/galeri3.jpg" data-lightbox="galeri" data-title="Momen Bahagia 3">
+            <img src="img/galeri3.jpg" class="rounded-lg shadow object-cover w-full h-40 hover:scale-105" />
+          </a>
+          <a href="img/galeri4.jpg" data-lightbox="galeri" data-title="Momen Bahagia 4">
+            <img src="img/galeri4.jpg" class="rounded-lg shadow object-cover w-full h-40 hover:scale-105" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP Form -->
+    <section class="py-20 px-6 bg-[#fffaf0] border-t-2 border-[#d4af37] dark:bg-gray-900" data-aos="fade-up">
+      <div class="max-w-lg mx-auto">
+        <h2 class="text-2xl md:text-3xl font-display font-bold text-[#d4af37] mb-6 text-center">Konfirmasi Kehadiran</h2>
+        <form name="rsvp" method="POST" data-netlify="true" class="space-y-4">
+          <input type="hidden" name="form-name" value="rsvp" />
+          <input type="text" name="nama" placeholder="Nama" class="w-full px-4 py-2 rounded border border-gray-300" required />
+          <select name="status" class="w-full px-4 py-2 rounded border border-gray-300">
+            <option>Hadir</option>
+            <option>Berhalangan</option>
+          </select>
+          <button type="submit" class="w-full inline-block bg-[#a16207] text-white px-4 py-2 rounded-full shadow-md hover:opacity-90 transition text-sm sm:text-base">Kirim</button>
+        </form>
+      </div>
+      <!-- Tombol Bagikan WhatsApp -->
+      <div class="text-center mt-8">
+        <a
+          href="https://wa.me/?text=Hai%21%20Cek%20undangan%20pernikahan%20Syahrul%20%26%20Aisyah%20di%20sini%20%F0%9F%92%8C%0Ahttps%3A%2F%2Fundanganmu.netlify.app"
+          target="_blank"
+          class="inline-block bg-green-600 hover:scale-105 text-white px-6 py-3 rounded-lg shadow transition text-sm sm:text-base"
+        >
+          📤 Bagikan ke WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- 💬 Form & Ucapan -->
+    <section class="py-20 px-6 border-t-2 border-[#d4af37] bg-white dark:bg-gray-900" data-aos="fade-up">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-2xl md:text-3xl font-display font-bold text-[#d4af37] mb-6 text-center">Tulis Ucapan & Doa</h2>
+
+        <!-- Form Input -->
+        <form id="formUcapan" class="space-y-4 mb-10">
+          <input type="text" id="namaUcapan" placeholder="Nama Kamu" class="w-full px-4 py-2 mb-2 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-pink-400" required />
+          <textarea id="isiUcapan" placeholder="Tulis ucapan atau doa..." class="w-full px-4 py-2 mb-2 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-pink-400 h-28" required></textarea>
+          <button type="submit" class="inline-block bg-[#a16207] text-white px-4 py-2 rounded-full shadow-md hover:opacity-90 transition text-sm sm:text-base">Kirim Ucapan</button>
+        </form>
+
+        <!-- Tampilan Ucapan -->
+        <div id="daftarUcapan" class="space-y-4 text-left">
+          <!-- Ucapan dari JavaScript akan muncul di sini -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-sm py-6 text-gray-500 dark:text-slate-300">&copy; 2025 Syahrul & Aisyah Wedding - Dibuat dengan ❤️ oleh Syahrul.dev</footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Link Lightbox JS  -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
